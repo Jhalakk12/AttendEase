@@ -63,20 +63,20 @@ class LoginUI(QWidget):
         else:
             QMessageBox.warning(self, "Error Message","Username or Password is incorrect",QMessageBox.Close, QMessageBox.Close)
             create_msg = QMessageBox.question(self, "Create User?", QMessageBox.No | QMessageBox.Yes,QMessageBox.Yes)
-            if create_msg == QMessageBox.Yes:
-                quit_msg = QMessageBox.question(self, "Quit Application?","Are you sure you want to Quit?", QMessageBox.No | QMessageBox.Yes,QMessag    eBox.Yes)
- 79         if quit_msg == QMessageBox.Yes:
- 80             event.accept()
- 81         else:
- 82             event.ignore()quit_msg = QMessageBox.question(self, "Quit Application?","Are you sure you want to Quit?", QMessageBox.No | QMessageBox.Yes,QMessag    eBox.Yes)
- 79         if quit_msg == QMessageBox.Yes:
- 80             event.accept()
- 81         else:
- 82             event.ignore()
-                event.accept()
-            else:
-                event.ignore()
-    
+          
+        #  if create_msg == QMessageBox.Yes:
+         #       quit_msg = QMessageBox.question(self, "Quit Application?","Are you sure you want to Quit?", QMessageBox.No | QMessageBox.Yes,QMessag    eBox.Yes)
+          #if quit_msg == QMessageBox.Yes:
+           #   event.accept()
+          #else:
+           #   event.ignore()quit_msg = QMessageBox.question(self, "Quit Application?","Are you sure you want to Quit?", QMessageBox.No | QMessageBox.Yes,QMessageBox.Yes)
+         # if quit_msg == QMessageBox.Yes:
+          #    event.accept()
+         # else:
+          #    event.ignore()
+           #     event.accept()
+            #else:
+             #   event.ignore()    
     def showPassword(self, state):
         if state == Qt.Checked:
             self.password_entry.setEchoMode(QLineEdit.Normal)
