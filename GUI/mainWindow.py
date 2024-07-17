@@ -1,4 +1,5 @@
 from PyQt5.uic import loadUi 
+from PyQt5 import QtCore, QtGui, QtWidgets
 from PyQt5.QtCore import pyqtSlot, QTimer, QDate, Qt
 from PyQt5.QtWidgets import QDialog, QMessageBox
 #import recognition
@@ -18,3 +19,10 @@ class UI_MainWindow():
         self.Date_label.setText(current_date)
         self.Time_label.setText(current_time)
         self.image = none
+
+if __name__ == "__main__":
+    import sys
+    app = QtWidgets.QApplication(sys.argv)
+    mainWindow = QtWidgets.QDialog()
+    mainWindow.show()
+    sys.exit(app.exec_())
