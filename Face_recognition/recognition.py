@@ -3,7 +3,7 @@ import numpy as np
 import face_recognition
 import os
 
-path = "/home/divyapal/webootcamp/project1/Face_recognition/Attendance_Images"
+path = "/home/vanshika/webootcamp/project1/Face_recognition/Attendance_Images"
 images = []
 class_names = []
 mylist = os.listdir(path)
