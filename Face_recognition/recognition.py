@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 import face_recognition
 import os
-
+from PIL import Image
 path = "/home/vanshika/webootcamp/project1/Face_recognition/Attendance_Images"
 images = []
 class_names = []
@@ -10,7 +10,8 @@ mylist = os.listdir(path)
 print(mylist)
 for cls in mylist:
     current_img = cv2.imread(f'{path}/{cls}')
-    images.append(current_img)
+    img = current_img.convert('RGB')
+    images.append(img)
     class_names.append(os.path.splitext(cls)[0])
 
 print(class_names)
@@ -18,6 +19,7 @@ print(class_names)
 def find_encodings(images):
     encode_list = []
     for img in images:
+        pil_img = 
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
         encode = face_recognition.face_encodings(img)[0]
         encode_list.append(encode)
