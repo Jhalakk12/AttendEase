@@ -8,7 +8,7 @@ class DatabaseManager:
         self.create_tables()  # Ensure tables are created on initialization
 
     def create_tables(self):
-        # Create tables if they do not exist
+        
         self.cursor.execute('''
             CREATE TABLE IF NOT EXISTS students (
                 student_id INTEGER PRIMARY KEY,
@@ -30,14 +30,27 @@ class DatabaseManager:
 
     def mark_attendance(self, student_id, attendance_status):
         try:
-            self.cursor.execute('''
-                INSERT INTO attendance (student_id, attendance_status)
-                VALUES (?, ?)
-            ''', (student_id, attendance_status))
+            if attendance_status == 'in':
+                self.cursor.execute('''
+                    INSERT INTO attendance (student_id, attendance_status)
+                    VALUES (?, ?)
+                ''', (student_id, attendance_status))
+            elif attendance_status == 'out':
+                self.cursor.execute('''
+                    UPDATE attendance
+                    SET time_out = CURRENT_TIMESTAMP
+                    WHERE student_id = ? AND time_out IS NULL
+                ''', (student_id,))
+            else:
+                raise ValueError("Invalid attendance status. Must be 'in' or 'out'.")
+            
             self.connection.commit()
             return True
         except sqlite3.IntegrityError:
             print(f"Error: Student with ID {student_id} not found.")
+            return False
+        except ValueError as ve:
+            print(ve)
             return False
 
     def get_student_id_by_name(self, name):
@@ -62,4 +75,3 @@ class DatabaseManager:
         '''
         df = pd.read_sql_query(query, self.connection)
         df.to_excel(excel_path, index=False)
-
