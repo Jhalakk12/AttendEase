@@ -26,7 +26,7 @@ def find_encodings(images):
 known_encode_list = find_encodings(images)
 print("Encoding Completed")
 
-cap = cv2.VideoCapture(0)
+cap = cv2.VideoCapture(1)
 
 while True:
     success, img = cap.read()
