@@ -58,3 +58,46 @@ def train_model():
     joblib.dump(knn, 'static/face_recognition_model.pkl')
     print('Model trained and saved as face_recognition_model.pkl')
 
+
+
+
+def start():
+
+'''    if 'face_recognition_model.pkl' not in os.listdir('static'):
+        print('There is no trained model in the static folder. Please add a new face to continue.')
+        return
+'''
+
+    cap = cv2.VideoCapture(0)
+    print("camera open properly")
+    img_background = np.zeros((720, 1280, 3), dtype=np.uint8)
+
+    while True:
+        ret, frame = cap.read()
+        if not ret:
+            print("failed to grab frame")
+            break
+        faces = extract_faces(frame)
+        if len(faces) > 0:
+            (x, y, w, h) = faces[0]
+            cv2.rectangle(frame, (x, y), (x+w, y+h), (86, 32, 251), 1)
+            cv2.rectangle(frame, (x, y), (x+w, y-40), (86, 32, 251), -1)
+            face = cv2.resize(frame[y:y+h, x:x+w], face_size)
+            identified_person = identify_face(face.reshape(1, -1))
+            if identified_person:
+                cv2.rectangle(frame, (x,y), (x+w, y+h), (0,0,255), 1)
+                cv2.rectangle(frame,(x,y),(x+w,y+h),(50,50,255),2)
+                cv2.rectangle(frame,(x,y-40),(x+w,y),(50,50,255),-1)
+                cv2.putText(frame, f'{identified_person}', (x,y-15), cv2.FONT_HERSHEY_COMPLEX, 1, (255,255,255), 1)
+
+
+        img_background[162:162 + 480, 55:55 + 640] = frame
+        cv2.imshow('Face Recognition', img_background)
+
+        if cv2.waitKey(1) == 27:
+            break
+
+    cap.release()
+    cv2.destroyAllWindows()
+
+
