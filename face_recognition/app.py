@@ -32,3 +32,8 @@ def extract_faces(img):
     face_points = face_detector.detectMultiScale(gray, 1.2, 5, minSize = (20, 20))
 
     return face_points
+
+
+def identify_face(face_array):
+    model = joblib.load('static/face_recognition_model.pkl')
+    return model.predict(face_array)
