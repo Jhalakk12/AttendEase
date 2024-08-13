@@ -1,6 +1,7 @@
 
 import cv2
 import os
+<<<<<<< HEAD
 from flask import Flask, request, render_template
 from datetime import date
 from datetime import datetime
@@ -10,15 +11,40 @@ import pandas as pd
 import joblib
 
 app = Flask(__name__)
+=======
+from PIL import Image
+path = "/home/vanshika/webootcamp/project1/Face_recognition/Attendance_Images"
+images = []
+class_names = []
+mylist = os.listdir(path)
+print(mylist)
+for cls in mylist:
+    current_img = cv2.imread(f'{path}/{cls}')
+    img = current_img.convert('RGB')
+    images.append(img)
+    class_names.append(os.path.splitext(cls)[0])
+>>>>>>> efd4996c4e0f99a33ea97295318f091e8e94f5aa
 
 nimgs = 50 #no of images
 
+<<<<<<< HEAD
 imgBackground=cv2.imread("C://Users//oms04//Desktop//machine learning//face based attendence system//face_recognition_flask//background.png")
+=======
+def find_encodings(images):
+    encode_list = []
+    for img in images:
+        pil_img =  
+        img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+        encode = face_recognition.face_encodings(img)[0]
+        encode_list.append(encode)
+    return encode_list
+>>>>>>> efd4996c4e0f99a33ea97295318f091e8e94f5aa
 
 datetoday = date.today().strftime("%m_%d_%y")
 datetoday2 = date.today().strftime("%d-%B-%Y")
 
 
+<<<<<<< HEAD
 face_detector = cv2.CascadeClassifier('C://Users//oms04//Desktop//machine learning//face based attendence system//face_recognition_flask//haarcascade_frontalface_default.xml')
 
 
@@ -172,3 +198,16 @@ def add():
 if __name__ == '__main__':
     app.run(debug=True)
 
+=======
+
+test = face_recognition.load_image_file('img_test.jpg')
+imgtest = cv2.cvtcolor(imgtest,cv2.COLOR_BRG2RGB)
+imgtest1 = face_recognition.load_image_file('img_test1.jpg')
+imgtest1 = cv2.cvtcolor(imgtest1,cv2.COLOR_BRG2RGB)  
+
+cv2.imshow('Divya',imgtest)
+cv2.imshow('Divya_test',imgtest)
+cv2.waitkey(0)
+
+
+>>>>>>> efd4996c4e0f99a33ea97295318f091e8e94f5aa
