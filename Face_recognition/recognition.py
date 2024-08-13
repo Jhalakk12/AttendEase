@@ -19,7 +19,7 @@ print(class_names)
 def find_encodings(images):
     encode_list = []
     for img in images:
-        pil_img = 
+        pil_img =  
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
         encode = face_recognition.face_encodings(img)[0]
         encode_list.append(encode)
@@ -43,7 +43,7 @@ while True:
         print(face_dis)
 
 
-'''
+
 test = face_recognition.load_image_file('img_test.jpg')
 imgtest = cv2.cvtcolor(imgtest,cv2.COLOR_BRG2RGB)
 imgtest1 = face_recognition.load_image_file('img_test1.jpg')
@@ -51,6 +51,6 @@ imgtest1 = cv2.cvtcolor(imgtest1,cv2.COLOR_BRG2RGB)
 
 cv2.imshow('Divya',imgtest)
 cv2.imshow('Divya_test',imgtest)
-cv2.waitkey(0)'''
+cv2.waitkey(0)
 
-''' '''
+
