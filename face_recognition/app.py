@@ -144,3 +144,8 @@ def add():
 
     print('Training Model')
     train_model()
+
+if __name__ == "__main__":
+    add()
+    start()
+    
