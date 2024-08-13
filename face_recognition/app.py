@@ -5,3 +5,10 @@ import numpy as np
 from sklearn.neighbors import KNeighborsClassifier
 import pandas as pd
 import joblib
+
+no_of_images = 50
+face_size = (50,50)
+
+face_detector = cv2.CascadeClassifier('C:/Users/ASUS/project1/face_recognition/haarcascade_frontalface_default.xml')
+
+current_date = date.today ().strftime("%m_%d_%y")
