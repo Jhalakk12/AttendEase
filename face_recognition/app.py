@@ -63,10 +63,10 @@ def train_model():
 
 def start():
 
-'''    if 'face_recognition_model.pkl' not in os.listdir('static'):
+i    if 'face_recognition_model.pkl' not in os.listdir('static'):
         print('There is no trained model in the static folder. Please add a new face to continue.')
         return
-'''
+
 
     cap = cv2.VideoCapture(0)
     print("camera open properly")
