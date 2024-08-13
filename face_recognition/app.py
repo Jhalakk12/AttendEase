@@ -12,3 +12,15 @@ face_size = (50,50)
 face_detector = cv2.CascadeClassifier('C:/Users/ASUS/project1/face_recognition/haarcascade_frontalface_default.xml')
 
 current_date = date.today ().strftime("%m_%d_%y")
+
+
+''if not os.path.isdir('Attendance'):
+    os.makedirs('Attendance')'''
+if not os.path.isdir('static'):
+    os.makedirs('static')
+if not os.path.isdir('static/faces'):
+    os.makedirs('static/faces')
+'''if f'Attendance-{current_date}.csv' not in os.listdir('Attendance'):
+    with open(f'Attendance/Attendance-{current_date}.csv', 'w') as f:
+        f.write('Name,Roll,Time')'''
+
