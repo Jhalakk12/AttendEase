@@ -101,3 +101,46 @@ i    if 'face_recognition_model.pkl' not in os.listdir('static'):
     cv2.destroyAllWindows()
 
 
+
+def add():
+    new_user_name = input("enter username")
+    new_user_id = input('enter user id')
+    user_img_folder = f'static/faces/{new_user_name}_{new_user_id}'
+
+    if not os.path.isdir(user_img_folder):
+        os.makedirs(user_img_folder)
+
+    i, j = 0, 0
+    cap = cv2.VideoCapture(0)
+
+    while True:
+        ret, frame = cap.read()
+
+        if not ret:
+            print("failed to grab frame")
+            break
+
+        faces = extract_faces(frame)
+        for (x, y, w, h) in faces:
+            cv2.rectangle(frame, (x, y), (x+w, y+h), (255, 0, 20), 2)
+            cv2.putText(frame, f'Images Captured: {i}/{no_of_images}', (30, 30),
+                        cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 0, 20), 2, cv2.LINE_AA)
+            if i < no_of_images:
+                if j % 5 == 0:
+                    name = f'{new_user_name}_{i}.jpg'
+                    cv2.imwrite(f'{user_img_folder}/{name}', frame[y:y+h, x:x+w])
+                    i += 1
+            j += 1
+
+        if i >= no_of_images:
+            break
+
+        cv2.imshow('Adding new User', frame)
+        key = cv2.waitKey(1)
+        if key == 27:
+            break
+    cap.release()
+    cv2.destroyAllWindows()
+
+    print('Training Model')
+    train_model()
