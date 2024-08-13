@@ -5,6 +5,10 @@ import numpy as np
 from sklearn.neighbors import KNeighborsClassifier
 import pandas as pd
 import joblib
+import flask from Flask, request, render_template
+
+
+app = Flask(__name__)
 
 no_of_images = 50
 face_size = (50,50)
@@ -92,7 +96,25 @@ def getallusers():
 
     return userlist, names, roll_no_lst, size
 
+@app.route('/')
+def frontend():
+    names, roll_no_lst, time, l = extract_attendance()
 
+    if 'face_recognition_model.pkl' not in os.listdir('static'):
+        return render_template('home.html', names = names, roll_no = roll_no_lst, time = time, l = l, totalreg = total_reg(), current_date = current_date)
+
+    @app.route('/start', methods = ['GET'])
+    def start():
+        names, roll_no_lst, time, l = extract_attendance
+
+        if 'face_recognition_model.pkl' not in os.listdir('static'):
+            return render_template('frontend.html', names = names, roll_no = roll_no_lst, time = time, l = l, totalreg = total_reg(), current_date = current_date)
+
+        ret = True
+        cap = cv2.VideoCapture(0)
+        while ret:
+            ret, frame = cap.read()
+            
 
    
 def add_user():
