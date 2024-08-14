@@ -25,7 +25,7 @@ To set up AttendEase, follow these steps:
 
 1. **Clone the Repository**: Clone the AttendEase repository from https://gitlab.com/psyduckies/project1.git.
 
-2. **Install Dependencies**: Install the necessary Python packages. These include Flask, OpenCV, Pandas, Joblib, and NumPy. Or, Install required dependencies as specified in the `requirements.txt` file.
+2. **Install Dependencies**: Install the necessary Python packages. These include Flask, OpenCV, Pandas, Joblib, and NumPy.
 
 3. **Configure Database**: Set up and configure the database where student profiles and attendance records will be stored.
 
