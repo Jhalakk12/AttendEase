@@ -5,14 +5,14 @@ import numpy as np
 from sklearn.neighbors import KNeighborsClassifier
 import pandas as pd
 import joblib
-import flask from Flask, request, render_template
+from flask import Flask, request, render_template
 
 
 app = Flask(__name__)
 
 no_of_images = 50
 face_size = (50,50)
-
+backgroundimg = cv2.imread("//wsl.localhost/Ubuntu/home/vanshika/webootcamp/project1/face_recognition/backgroundimg.jpg")
 face_detector = cv2.CascadeClassifier('C:/Users/ASUS/project1/face_recognition/haarcascade_frontalface_default.xml')
 
 current_date = date.today ().strftime("%m_%d_%y")
@@ -114,9 +114,28 @@ def frontend():
         cap = cv2.VideoCapture(0)
         while ret:
             ret, frame = cap.read()
-            
+            if len(extract_faces(frame)) > 0:
+                (x, y, w, h) = extract_faces(frame)[0]
+            cv2.rectangle(frame, (x, y), (x+w, y+h), (86, 32, 251), 1)
+            cv2.rectangle(frame, (x, y), (x+w, y-40), (86, 32, 251), -1)
+            face = cv2.resize(frame[y:y+h, x:x+w], (50, 50))
+            identified_person = identify_face(face.reshape(1, -1))[0]
+            add_attendance(identified_person)
+            cv2.rectangle(frame, (x,y), (x+w, y+h), (0,0,255), 1)
+            cv2.rectangle(frame,(x,y),(x+w,y+h),(50,50,255),2)
+            cv2.rectangle(frame,(x,y-40),(x+w,y),(50,50,255),-1)
+            cv2.putText(frame, f'{identified_person}', (x,y-15), cv2.FONT_HERSHEY_COMPLEX, 1, (255,255,255), 1)
+            cv2.rectangle(frame, (x,y), (x+w, y+h), (50,50,255), 1)
+            backgroundimg[162:162 + 480, 55:55 + 640] = frame
+            cv2.imshow('Attendance', backgroundimg)
+            if cv2.waitKey(1) == 27:
+                break
+    cap.release()
+    cv2.destroyAllWindows()
+    names, roll_no_lst, time, l = extract_attendance
+    return render_template('frontend.html', names = names, roll_no = roll_no_lst, time = time, l = l, totalreg = total_reg(), current_date = current_date)
 
-   
+            
 def add_user():
     new_user_name = input("enter username")
     new_user_id = input('enter user id')
@@ -159,6 +178,9 @@ def add_user():
 
     print('Training Model')
     train_model()
+
+    names, roll_no_lst, time, l = extract_attendance
+    return render_template('frontend.html', names = names, roll_no = roll_no_lst, time = time, l = l, totalreg = total_reg(), current_date = current_date)
     
 
 
@@ -205,13 +227,7 @@ def start_recognition():
 
 
 if __name__ == "__main__":
-    action = input("Enter 'add' to add a new user or 'start' to start face recognition: ").strip().lower()
-    if action == 'add':
-        add_user()
-    elif action == 'start':
-        start_recognition()
-    else:
-        print("Invalid action")
+    app.run(debug=True)
 
 
     
