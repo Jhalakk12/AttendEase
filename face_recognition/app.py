@@ -5,6 +5,11 @@ from sklearn.neighbors import KNeighborsClassifier
 import joblib
 import pandas as pd
 from datetime import datetime
+from flask import Flask, request, render_template
+
+app = Flask(__name__, template_folder = 'C:/Users/ASUS/project1/templates')
+
+app = Flask(__name__)
 
 class DatabaseManager:
     def __init__(self):
@@ -41,12 +46,14 @@ class DatabaseManager:
        
         self.convert_csv_to_excel()
 
+
     def convert_csv_to_excel(self):
         csv_file_path = f'Attendance/Attendance-{self.current_date}.csv'
         excel_file_path = f'Attendance/Attendance-{self.current_date}.xlsx'
         df = pd.read_csv(csv_file_path)
         df.to_excel(excel_file_path, index=False)
         print(f"Excel file saved at: {excel_file_path}")
+
 
     def get_all_users(self):
         userlist = os.listdir('static/faces')
@@ -67,6 +74,7 @@ class FaceRecognitionSystem:
         self.face_detector = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
         self.model_path = 'static/face_recognition_model.pkl'
 
+
     def extract_faces(self, img):
         if img is None:
             return []
@@ -75,10 +83,12 @@ class FaceRecognitionSystem:
         
         return face_points
 
+
     def identify_face(self, face_array):
         model = joblib.load(self.model_path)
         prediction = model.predict(face_array)
         return prediction
+
 
     def train_model(self):
         faces = []
@@ -101,9 +111,7 @@ class FaceRecognitionSystem:
         joblib.dump(knn, self.model_path)
         print('Model trained and saved as face_recognition_model.pkl')
 
-    def add_user(self):
-        new_user_name = input("Enter username: ")
-        new_user_id = input('Enter user id: ')
+    def add_user(self, new_user_name, new_user_id):
         user_img_folder = f'static/faces/{new_user_name}_{new_user_id}'
 
         if not os.path.isdir(user_img_folder):
@@ -151,9 +159,8 @@ class FaceRecognitionSystem:
 
         cap = cv2.VideoCapture(0)
         print("Camera open properly") 
-        img_background = np.zeros((720, 1280, 3), dtype=np.uint8)
-
-        recognized_ids = set()  # To track already recognized faces in this session
+        img_background = cv2.imread('C:/Users/ASUS/project1/face_recognition/backgroundimg.jpg')
+        recognized_ids = set()  
 
         while True:
             ret, frame = cap.read()
@@ -174,7 +181,7 @@ class FaceRecognitionSystem:
                     name = identified_person_str.split('_')[0]
                     student_id = identified_person_str.split('_')[1]
 
-                    # Mark attendance only if it hasn't been marked for this ID in the current session
+                    
                     if student_id not in recognized_ids:
                         try:
                             print(f"Marking attendance for ID: {student_id}")
@@ -198,18 +205,36 @@ class FaceRecognitionSystem:
         cap.release()
         cv2.destroyAllWindows()
 
-def main():
-    db_manager = DatabaseManager()
-    face_recognition_system = FaceRecognitionSystem(db_manager)
 
-    action = input("Enter 'add' to add a new user or 'start' to start face recognition: ").strip().lower()
-    if action == 'add':
-        face_recognition_system.add_user()
-    elif action == 'start':
-        face_recognition_system.start_recognition()
-    else:
-        print("Invalid action")
+db_manager = DatabaseManager()
+face_recognition_system = FaceRecognitionSystem(db_manager)
+
+@app.route('/')
+def frontend():
+    names, roll_no, _time, size = db_manager.extract_attendance()
+    total_registered = len(os.listdir('static/faces'))
+    return render_template('frontend.html', Name = names, Roll_no = roll_no, Time = _time)
+    
+@app.route('/start', methods=['GET'])
+def start():
+    face_recognition_system.start_recognition()
+    return frontend()
+
+@app.route('/add', methods=['GET', 'POST'])
+def add():
+    if request.method == 'POST':
+        newusername = request.form['newusername']
+        newuserid = request.form['newuserid']
+        face_recognition_system.add_user(newusername, newuserid)
+        return frontend()
+    return render_template('frontend.html')
+
+@app.route('/list', methods=['GET'])
+def list_users():
+    userlist, names, roll_no, size = db_manager.get_all_users()
+    return render_template('list.html', user_list = userlist, Name = names, Roll_no = roll_no, size = size)
+
 
 if __name__ == "__main__":
-    main()
+    app.run(debug=True)
 
