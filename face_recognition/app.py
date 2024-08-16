@@ -152,7 +152,8 @@ class FaceRecognitionSystem:
             return
 
         cap = cv2.VideoCapture(0)
-        img_background = cv2.imread('C:/Users/ASUS/project1/static/Background.jpg')
+        img_background = np.zeros((500, 800, 3), dtype=np.uint8)
+        img_background[:] = (0, 0, 0)  
         recognized_ids = set()
 
         while True:
@@ -187,8 +188,8 @@ class FaceRecognitionSystem:
                     cv2.rectangle(frame, (x, y), (x+w, y+h), (0, 0, 255), 1)
                     cv2.putText(frame, f'{name}', (x, y-15), cv2.FONT_HERSHEY_COMPLEX, 0.7, (255, 255, 255), 1)
 
-            resized_frame = cv2.resize(frame, (287, 137))
-            img_background[150:150 + 502, 55:55 + 287] = resized_frame  # Fits exactly in the area
+            resized_frame = cv2.resize(frame, (640, 350))
+            img_background[125:125 + 350, 55:55 + 640] = resized_frame
             cv2.imshow('Attendance', img_background)
 
             key = cv2.waitKey(1)
