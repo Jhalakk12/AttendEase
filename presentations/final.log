@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2024.8.14)  14 AUG 2024 16:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2024.8.14)  16 AUG 2024 08:41
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -882,7 +882,7 @@ Overfull \hbox (2.22585pt too wide) has occurred while \output is active
 [3
 
 ]
-Overfull \hbox (2.22585pt too wide) in paragraph at lines 34--34
+Overfull \hbox (2.22585pt too wide) in paragraph at lines 35--35
  [][][][]  
  []
 
@@ -894,7 +894,7 @@ Overfull \hbox (2.22585pt too wide) has occurred while \output is active
 [4
 
 ]
-Overfull \hbox (2.22585pt too wide) in paragraph at lines 43--43
+Overfull \hbox (2.22585pt too wide) in paragraph at lines 44--44
  [][][][]  
  []
 
@@ -906,7 +906,7 @@ Overfull \hbox (2.22585pt too wide) has occurred while \output is active
 [5
 
 ]
-Overfull \hbox (2.22585pt too wide) in paragraph at lines 51--51
+Overfull \hbox (2.22585pt too wide) in paragraph at lines 52--52
  [][][][]  
  []
 
@@ -918,7 +918,7 @@ Overfull \hbox (2.22585pt too wide) has occurred while \output is active
 [6
 
 ]
-Overfull \hbox (2.22585pt too wide) in paragraph at lines 59--59
+Overfull \hbox (2.22585pt too wide) in paragraph at lines 60--60
  [][][][]  
  []
 
@@ -930,7 +930,7 @@ Overfull \hbox (2.22585pt too wide) has occurred while \output is active
 [7
 
 ]
-Overfull \hbox (2.22585pt too wide) in paragraph at lines 67--67
+Overfull \hbox (2.22585pt too wide) in paragraph at lines 68--68
  [][][][]  
  []
 
@@ -966,7 +966,7 @@ Overfull \hbox (2.22585pt too wide) has occurred while \output is active
 [10
 
 ]
-Overfull \hbox (2.22585pt too wide) in paragraph at lines 93--93
+Overfull \hbox (2.22585pt too wide) in paragraph at lines 89--89
  [][][][]  
  []
 
@@ -976,54 +976,6 @@ Overfull \hbox (2.22585pt too wide) has occurred while \output is active
  []
 
 [11
-
-]
-Overfull \hbox (2.22585pt too wide) in paragraph at lines 99--99
- [][][][]  
- []
-
-
-Overfull \hbox (2.22585pt too wide) has occurred while \output is active
- [][][][]  
- []
-
-[12
-
-]
-Overfull \hbox (2.22585pt too wide) in paragraph at lines 110--110
- [][][][]  
- []
-
-
-Overfull \hbox (2.22585pt too wide) has occurred while \output is active
- [][][][]  
- []
-
-[13
-
-]
-Overfull \hbox (2.22585pt too wide) in paragraph at lines 119--119
- [][][][]  
- []
-
-
-Overfull \hbox (2.22585pt too wide) has occurred while \output is active
- [][][][]  
- []
-
-[14
-
-]
-Overfull \hbox (2.22585pt too wide) in paragraph at lines 125--125
- [][][][]  
- []
-
-
-Overfull \hbox (2.22585pt too wide) has occurred while \output is active
- [][][][]  
- []
-
-[15
 
 ]
 \tf@nav=\write6
@@ -1044,10 +996,10 @@ Package rerunfilecheck Info: File `final.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 21342 strings out of 476182
- 411546 string characters out of 5795595
+ 21316 strings out of 476182
+ 410819 string characters out of 5795595
  1935975 words of memory out of 5000000
- 42903 multiletter control sequences out of 15000+600000
+ 42885 multiletter control sequences out of 15000+600000
  560175 words of font info for 43 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  101i,16n,107p,399b,577s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1055,10 +1007,10 @@ Here is how much of TeX's memory you used:
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb>
-Output written on final.pdf (15 pages, 79896 bytes).
+Output written on final.pdf (11 pages, 73262 bytes).
 PDF statistics:
- 471 PDF objects out of 1000 (max. 8388607)
- 412 compressed objects within 5 object streams
- 31 named destinations out of 1000 (max. 500000)
+ 359 PDF objects out of 1000 (max. 8388607)
+ 309 compressed objects within 4 object streams
+ 23 named destinations out of 1000 (max. 500000)
  85 words of extra memory for PDF output out of 10000 (max. 10000000)
 
