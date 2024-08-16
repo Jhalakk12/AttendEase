@@ -9,7 +9,7 @@ AttendEase is a face recognition-based attendance marking system designed to str
 
 - **Real-time Updates**: Attendance records are updated in real-time, providing instant visibility to administrators and instructors.
 
-- **Accuracy and Security**: Ensures accurate attendance records while maintaining data security and privacy of individuals.
+- **Accuracy**: Ensures accurate attendance records while maintaining data .
 
 - **User-friendly Interface**: Simple and intuitive interface for both administrators and users, making it easy to operate and manage.
 

@@ -100,6 +100,39 @@ class FaceRecognitionSystem:
         knn.fit(faces, labels)
         joblib.dump(knn, self.model_path)
         print('Model trained and saved as face_recognition_model.pkl')
+    
+    @app.route('/start', methods = ['GET'])
+    def start():
+        names, roll_no_lst, time, l = extract_attendance
+
+        if 'face_recognition_model.pkl' not in os.listdir('static'):
+            return render_template('frontend.html', names = names, roll_no = roll_no_lst, time = time, l = l, totalreg = total_reg(), current_date = current_date)
+
+        ret = True
+        cap = cv2.VideoCapture(0)
+        while ret:
+            ret, frame = cap.read()
+            if len(extract_faces(frame)) > 0:
+                (x, y, w, h) = extract_faces(frame)[0]
+            cv2.rectangle(frame, (x, y), (x+w, y+h), (86, 32, 251), 1)
+            cv2.rectangle(frame, (x, y), (x+w, y-40), (86, 32, 251), -1)
+            face = cv2.resize(frame[y:y+h, x:x+w], (50, 50))
+            identified_person = identify_face(face.reshape(1, -1))[0]
+            add_attendance(identified_person)
+            cv2.rectangle(frame, (x,y), (x+w, y+h), (0,0,255), 1)
+            cv2.rectangle(frame,(x,y),(x+w,y+h),(50,50,255),2)
+            cv2.rectangle(frame,(x,y-40),(x+w,y),(50,50,255),-1)
+            cv2.putText(frame, f'{identified_person}', (x,y-15), cv2.FONT_HERSHEY_COMPLEX, 1, (255,255,255), 1)
+            cv2.rectangle(frame, (x,y), (x+w, y+h), (50,50,255), 1)
+            backgroundimg[162:162 + 480, 55:55 + 640] = frame
+            cv2.imshow('Attendance', backgroundimg)
+            if cv2.waitKey(1) == 27:
+                break
+        cap.release()
+        cv2.destroyAllWindows()
+        names, roll_no_lst, time, l = extract_attendance
+        return render_template('frontend.html', names = names, roll_no = roll_no_lst, time = time, l = l, totalreg = total_reg(), current_date = current_date)
+    @app.route('/add', methods = ['GET', 'POST'])
 
     def add_user(self):
         new_user_name = input("Enter username: ")
@@ -201,15 +234,8 @@ class FaceRecognitionSystem:
 def main():
     db_manager = DatabaseManager()
     face_recognition_system = FaceRecognitionSystem(db_manager)
-
-    action = input("Enter 'add' to add a new user or 'start' to start face recognition: ").strip().lower()
-    if action == 'add':
-        face_recognition_system.add_user()
-    elif action == 'start':
-        face_recognition_system.start_recognition()
-    else:
-        print("Invalid action")
-
+    app.run(debug = True)
+    
 if __name__ == "__main__":
     main()
 
