@@ -7,9 +7,8 @@ import pandas as pd
 from datetime import datetime
 from flask import Flask, request, render_template
 
-app = Flask(__name__, template_folder = 'C:/Users/ASUS/project1/templates')
+app = Flask(__name__, template_folder='C:/Users/ASUS/project1/face_recognition/templates')
 
-app = Flask(__name__)
 
 class DatabaseManager:
     def __init__(self):
@@ -42,10 +41,8 @@ class DatabaseManager:
             with open(f'Attendance/Attendance-{self.current_date}.csv', 'a') as f:
                 f.write(f'\n{username},{userid},{current_time}')
             print(f"Attendance marked for: {username} (ID: {userid})")
-        
-       
-        self.convert_csv_to_excel()
 
+        self.convert_csv_to_excel()
 
     def convert_csv_to_excel(self):
         csv_file_path = f'Attendance/Attendance-{self.current_date}.csv'
@@ -53,7 +50,6 @@ class DatabaseManager:
         df = pd.read_csv(csv_file_path)
         df.to_excel(excel_file_path, index=False)
         print(f"Excel file saved at: {excel_file_path}")
-
 
     def get_all_users(self):
         userlist = os.listdir('static/faces')
@@ -66,6 +62,7 @@ class DatabaseManager:
             roll_no_lst.append(roll_no)
         return userlist, names, roll_no_lst, size
 
+
 class FaceRecognitionSystem:
     def __init__(self, db_manager):
         self.db_manager = db_manager
@@ -74,21 +71,17 @@ class FaceRecognitionSystem:
         self.face_detector = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_frontalface_default.xml')
         self.model_path = 'static/face_recognition_model.pkl'
 
-
     def extract_faces(self, img):
         if img is None:
             return []
         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         face_points = self.face_detector.detectMultiScale(gray, 1.2, 5, minSize=(20, 20))
-        
         return face_points
-
 
     def identify_face(self, face_array):
         model = joblib.load(self.model_path)
         prediction = model.predict(face_array)
         return prediction
-
 
     def train_model(self):
         faces = []
@@ -104,45 +97,12 @@ class FaceRecognitionSystem:
                 resized_face = cv2.resize(img, self.face_size)
                 faces.append(resized_face.ravel())
                 labels.append(user)
-        
+
         faces = np.array(faces)
         knn = KNeighborsClassifier(n_neighbors=10)
         knn.fit(faces, labels)
         joblib.dump(knn, self.model_path)
         print('Model trained and saved as face_recognition_model.pkl')
-    
-    @app.route('/start', methods = ['GET'])
-    def start():
-        names, roll_no_lst, time, l = extract_attendance
-
-        if 'face_recognition_model.pkl' not in os.listdir('static'):
-            return render_template('frontend.html', names = names, roll_no = roll_no_lst, time = time, l = l, totalreg = total_reg(), current_date = current_date)
-
-        ret = True
-        cap = cv2.VideoCapture(0)
-        while ret:
-            ret, frame = cap.read()
-            if len(extract_faces(frame)) > 0:
-                (x, y, w, h) = extract_faces(frame)[0]
-            cv2.rectangle(frame, (x, y), (x+w, y+h), (86, 32, 251), 1)
-            cv2.rectangle(frame, (x, y), (x+w, y-40), (86, 32, 251), -1)
-            face = cv2.resize(frame[y:y+h, x:x+w], (50, 50))
-            identified_person = identify_face(face.reshape(1, -1))[0]
-            add_attendance(identified_person)
-            cv2.rectangle(frame, (x,y), (x+w, y+h), (0,0,255), 1)
-            cv2.rectangle(frame,(x,y),(x+w,y+h),(50,50,255),2)
-            cv2.rectangle(frame,(x,y-40),(x+w,y),(50,50,255),-1)
-            cv2.putText(frame, f'{identified_person}', (x,y-15), cv2.FONT_HERSHEY_COMPLEX, 1, (255,255,255), 1)
-            cv2.rectangle(frame, (x,y), (x+w, y+h), (50,50,255), 1)
-            backgroundimg[162:162 + 480, 55:55 + 640] = frame
-            cv2.imshow('Attendance', backgroundimg)
-            if cv2.waitKey(1) == 27:
-                break
-        cap.release()
-        cv2.destroyAllWindows()
-        names, roll_no_lst, time, l = extract_attendance
-        return render_template('frontend.html', names = names, roll_no = roll_no_lst, time = time, l = l, totalreg = total_reg(), current_date = current_date)
-    @app.route('/add', methods = ['GET', 'POST'])
 
     def add_user(self, new_user_name, new_user_id):
         user_img_folder = f'static/faces/{new_user_name}_{new_user_id}'
@@ -172,13 +132,14 @@ class FaceRecognitionSystem:
                         i += 1
                 j += 1
 
-            if i >= self.no_of_images:
+            cv2.imshow('Adding new User', frame)
+
+            key = cv2.waitKey(1)
+            if key == 27:  # ESC key pressed
+                break
+            elif i >= self.no_of_images:
                 break
 
-            cv2.imshow('Adding new User', frame)
-            key = cv2.waitKey(1)
-            if key == 27:
-                break
         cap.release()
         cv2.destroyAllWindows()
 
@@ -191,9 +152,8 @@ class FaceRecognitionSystem:
             return
 
         cap = cv2.VideoCapture(0)
-        print("Camera open properly") 
-        img_background = cv2.imread('C:/Users/ASUS/project1/face_recognition/backgroundimg.jpg')
-        recognized_ids = set()  
+        img_background = cv2.imread('C:/Users/ASUS/project1/static/Background.jpg')
+        recognized_ids = set()
 
         while True:
             ret, frame = cap.read()
@@ -204,7 +164,6 @@ class FaceRecognitionSystem:
             faces = self.extract_faces(frame)
             for (x, y, w, h) in faces:
                 cv2.rectangle(frame, (x, y), (x+w, y+h), (86, 32, 251), 1)
-                cv2.rectangle(frame, (x, y), (x+w, y-40), (86, 32, 251), -1)
                 face = cv2.resize(frame[y:y+h, x:x+w], self.face_size)
 
                 identified_person = self.identify_face(face.reshape(1, -1))
@@ -214,33 +173,31 @@ class FaceRecognitionSystem:
                     name = identified_person_str.split('_')[0]
                     student_id = identified_person_str.split('_')[1]
 
-                    
-                    if student_id not in recognized_ids:
-                        try:
-                            print(f"Marking attendance for ID: {student_id}")
-                            self.db_manager.add_attendance(f'{name}_{student_id}')
-                            recognized_ids.add(student_id)
-                        except Exception as e:
-                            print(f"Failed to mark attendance: {e}")
+                if student_id in recognized_ids:
+                    print(f"Attendance for ID: {student_id} has already been marked.")
+                else:
+                    print(f"Marking attendance for ID: {student_id}")
+                    if self.db_manager.add_attendance(f'{name}_{student_id}'):
+                        recognized_ids.add(student_id)
+                        print(f"Attendance successfully marked for: {name} (ID: {student_id})")
+                    else:
+                        print(f"Failed to mark attendance for ID: {student_id}")
+
 
                     cv2.rectangle(frame, (x, y), (x+w, y+h), (0, 0, 255), 1)
-                    cv2.rectangle(frame, (x, y), (x+w, y+h), (50, 50, 255), 2)
-                    cv2.rectangle(frame, (x, y-40), (x+w, y), (50, 50, 255), -1)
                     cv2.putText(frame, f'{name}', (x, y-15), cv2.FONT_HERSHEY_COMPLEX, 0.7, (255, 255, 255), 1)
-                    cv2.putText(frame, f'ID: {student_id}', (x, y+h+20), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 1)
 
-            img_background[162:162 + 480, 55:55 + 640] = frame
-            cv2.imshow('Face Recognition', img_background)
+            resized_frame = cv2.resize(frame, (287, 137))
+            img_background[150:150 + 502, 55:55 + 287] = resized_frame  # Fits exactly in the area
+            cv2.imshow('Attendance', img_background)
 
-            if cv2.waitKey(1) == 27:
+            key = cv2.waitKey(1)
+            if key == 27:  # ESC key pressed
                 break
 
         cap.release()
         cv2.destroyAllWindows()
 
-    face_recognition_system = FaceRecognitionSystem(db_manager)
-    app.run(debug = True)
-    
 
 db_manager = DatabaseManager()
 face_recognition_system = FaceRecognitionSystem(db_manager)
@@ -249,8 +206,8 @@ face_recognition_system = FaceRecognitionSystem(db_manager)
 def frontend():
     names, roll_no, _time, size = db_manager.extract_attendance()
     total_registered = len(os.listdir('static/faces'))
-    return render_template('frontend.html', Name = names, Roll_no = roll_no, Time = _time)
-    
+    return render_template('frontend.html', Name=names, Roll=roll_no, Time=_time)
+
 @app.route('/start', methods=['GET'])
 def start():
     face_recognition_system.start_recognition()
@@ -268,7 +225,7 @@ def add():
 @app.route('/list', methods=['GET'])
 def list_users():
     userlist, names, roll_no, size = db_manager.get_all_users()
-    return render_template('list.html', user_list = userlist, Name = names, Roll_no = roll_no, size = size)
+    return render_template('list.html', user_list=userlist, Name=names, Roll_no=roll_no, size=size)
 
 
 if __name__ == "__main__":
